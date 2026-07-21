@@ -202,7 +202,7 @@ function(input, output, session) {
                       choices = unique(rv$fft$period))
     output$out_period_gg <- renderPlot({
       rv$fft %>%
-        select(-coefficient) %>%
+        select(-amplitude, -phase) %>%
         filter(period == as.integer(input$sel_period)) %>%
         pivot_wider(names_from = source, values_from = power) %>%
         ggplot(aes(micro, macro)) +
@@ -217,8 +217,8 @@ function(input, output, session) {
       })
     output$out_energy_gg <- renderPlot({
       rv$fft %>%
-        group_by(source, datetime) %>%
-        summarise(energy = fft_energy(coefficient)) %>%
+        group_by(source, time) %>%
+        summarise(energy = fft_energy(fft_coefficient(amplitude, phase))) %>%
         pivot_wider(names_from = source, values_from = energy) %>%
         ggplot(aes(micro/macro)) +
         geom_histogram() +

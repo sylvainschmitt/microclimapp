@@ -105,12 +105,13 @@ function(input, output, session) {
 
   ## Preview ----
   observeEvent(input$btn_load_macro, ignoreInit = TRUE, {
-    output$out_macro_gg <- renderPlot({
-      rv$macro %>%
+    output$out_macro_gg <- renderPlotly({
+      g <- rv$macro %>%
         ggplot(aes(.data[[input$sel_macro_time]],
                    .data[[input$sel_macro_tas]])) +
         geom_line() +
         theme_bw()
+      ggplotly(g)
     })
   })
 
@@ -139,7 +140,7 @@ function(input, output, session) {
 
   ## Preview ----
   observeEvent(input$btn_load_micro, ignoreInit = TRUE, {
-    output$out_micro_gg <- renderPlot({
+    output$out_micro_gg <- renderPlotly({
       rv$data <- rv$micro %>%
         select(.data[[input$sel_micro_time]], .data[[input$sel_micro_tas]]) %>%
         rename(time = .data[[input$sel_micro_time]],
@@ -152,12 +153,13 @@ function(input, output, session) {
                    tas_macro = .data[[input$sel_macro_tas]])
         )
       summary(rv$data)
-      rv$data %>%
+      g <- rv$data %>%
         gather(source, tas, -time) %>%
         mutate(source = gsub("tas_", "", source)) %>%
         ggplot(aes(time, tas, col = source)) +
         geom_line() +
         theme_bw()
+      ggplotly(g)
     })
   })
 

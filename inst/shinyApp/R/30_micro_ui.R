@@ -49,7 +49,7 @@ micro_ui <- function(id) {
         card_header("Macro- and micro-climate preview"),
         card_body(
           div(
-            plotOutput(outputId = "out_micro_gg")
+            plotlyOutput(outputId = "out_micro_gg")
           )
         )
       ),

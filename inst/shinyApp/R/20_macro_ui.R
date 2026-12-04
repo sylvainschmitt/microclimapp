@@ -49,7 +49,7 @@ macro_ui <- function(id) {
         card_header("Macroclimate preview"),
         card_body(
           div(
-            plotOutput(outputId = "out_macro_gg")
+            plotlyOutput(outputId = "out_macro_gg")
           )
         )
       ),
